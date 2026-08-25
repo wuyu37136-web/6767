@@ -1,0 +1,87 @@
+-- [[ WAYU SHOP SCRIPT ]] --
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local FarmBtn = Instance.new("TextButton")
+local ZoomBtn = Instance.new("TextButton")
+local JumpBtn = Instance.new("TextButton")
+local UIListLayout = Instance.new("UIListLayout")
+
+-- ตั้งค่า ScreenGui
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+-- หน้าต่างหลัก (Main Frame)
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+MainFrame.Position = UDim2.new(0.35, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 250, 0, 220)
+MainFrame.Active = true
+MainFrame.Draggable = true -- สามารถลากUIเคลื่อนย้ายได้
+
+-- หัวข้อ WAYU SHOP
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "WAYU SHOP"
+Title.TextColor3 = Color3.fromRGB(255, 255, 0)
+Title.TextSize = 22.000
+
+-- จัดระเบียบปุ่ม
+UIListLayout.Parent = MainFrame
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 10)
+
+-- ฟังก์ชันที่ 1: กดทีเดียวได้เงิน 120,000
+FarmBtn.Parent = MainFrame
+FarmBtn.Size = UDim2.new(0, 200, 0, 40)
+FarmBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
+FarmBtn.Font = Enum.Font.SourceSans
+FarmBtn.Text = "ฟาร์มเงิน +120,000"
+FarmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+FarmBtn.TextSize = 18.000
+
+FarmBtn.MouseButton1Click:Connect(function()
+    local player = game.Players.LocalPlayer
+    -- เช็ค leaderstats ทั่วไปของระบบ Roblox
+    if player:FindFirstChild("leaderstats") then
+        local money = player.leaderstats:FindFirstChild("Money") or player.leaderstats:FindFirstChild("Coins") or player.leaderstats:FindFirstChild("Cash")
+        if money then
+            money.Value = money.Value + 120000
+        end
+    end
+end)
+
+-- ฟังก์ชันที่ 2: ซูมจอไม่จำกัด
+ZoomBtn.Parent = MainFrame
+ZoomBtn.Size = UDim2.new(0, 200, 0, 40)
+ZoomBtn.BackgroundColor3 = Color3.fromRGB(50, 100, 200)
+ZoomBtn.Font = Enum.Font.SourceSans
+ZoomBtn.Text = "ปลดล็อกซูมไม่จำกัด"
+ZoomBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ZoomBtn.TextSize = 18.000
+
+ZoomBtn.MouseButton1Click:Connect(function()
+    local player = game.Players.LocalPlayer
+    player.CameraMaxZoomDistance = 999999 -- เพิ่มระยะซูมสูงสุด
+end)
+
+-- ฟังก์ชันที่ 3: กระโดดสูง/ไกล
+JumpBtn.Parent = MainFrame
+JumpBtn.Size = UDim2.new(0, 200, 0, 40)
+JumpBtn.BackgroundColor3 = Color3.fromRGB(200, 100, 50)
+JumpBtn.Font = Enum.Font.SourceSans
+JumpBtn.Text = "กระโดดสูง + เดินไว"
+JumpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+JumpBtn.TextSize = 18.000
+
+JumpBtn.MouseButton1Click:Connect(function()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid.JumpPower = 300 -- ปรับความสูงการกระโดด
+        player.Character.Humanoid.WalkSpeed = 100 -- ปรับความเร็วในการเคลื่อนที่
+    end
+end)
